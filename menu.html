@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Мякиш — ремесленная пекарня">
+<meta property="og:description" content="Смотрите выпечку в 3D, разрезайте круассаны и разбирайте фисташковый макарон на слои.">
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Мякиш — ремесленная пекарня. Девять изделий в 3D с разрезами и начинками. Проект для портфолио.">
+<title>Мякиш — ремесленная пекарня</title>
+<meta name="theme-color" content="#faf3e6">
+<link rel="icon" href="./assets/mark.svg">
+<link rel="preload" href="./assets/display.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<svg class="icons" width="0" height="0" aria-hidden="true">
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C9 18 2 13.5 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 5.5-7 10-10 13Z"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
+<symbol id="sun" viewBox="0 0 40 33"><path d="M3 24h34M10 29h20M10 24a10 10 0 0 1 20 0M20 2v7M4 10l5 5M36 10l-5 5M1 18l4 1M39 18l-4 1M11 5l3 5M29 5l-3 5"/></symbol>
+</svg>
+<header class="wrap">
+<a href="./" class="logo"><img src="./assets/mark.svg" alt="">Мякиш</a>
+<nav id="nav">
+<a href="./" id="homeLink">Главная</a>
+<div class="dropdown">
+<button id="menuToggle" aria-expanded="false" aria-controls="choices">Меню <svg width="14" height="9" viewBox="0 0 14 9"><path d="m2 2 5 5 5-5"/></svg></button>
+<div id="choices" hidden></div></div>
+<a href="./#macaron">3D-мастерская</a><a href="./#about">О пекарне</a><a href="#contacts">Контакты</a>
+</nav>
+<div class="tools"><button id="saved" aria-label="Избранное"><svg><use href="#heart"/></svg></button><button id="basket"><svg width="21" height="22" viewBox="0 0 24 24"><path d="M4 8h16l1 12q0 2-2 2H5q-2 0-2-2zM8 10V6a4 4 0 1 1 8 0v4"/></svg><span>Корзина</span><b id="count">0</b></button>
+<button id="burger" aria-controls="nav" aria-expanded="false" aria-label="Навигация"><i></i><i></i></button></div>
+</header>
+<main id="home" hidden>
+<section class="hero" aria-label="Выпечка дня">
+<div class="landscape" id="pastry">
+<img class="present" data-src="./assets/sunrise1.webp" fetchpriority="high" alt="Классический круассан">
+<img data-src="./assets/sunrise0.webp" alt="Малиновая тарталетка">
+<img data-src="./assets/sunrise3.webp" alt="Шоколадный эклер">
+</div>
+<div class="wrap hero-inner">
+<div class="intro">
+<div class="eyebrow"><svg><use href="#sun"/></svg> Ремесленная пекарня</div>
+<h1>Тепло в<br><em>каждом слое</em></h1>
+<p>Печём хлеб на закваске, круассаны и пирожные <br>каждое утро в Хлебном переулке.</p>
+<a class="cta" href="./menu.html">Смотреть меню <span class="arrow"></span></a>
+</div>
+<div class="controls"><button aria-label="Предыдущий слайд" id="prev"><span class="arrow"></span></button><button aria-label="Следующий слайд" id="next"><span class="arrow"></span></button>
+<div class="pager" aria-live="polite"><b id="current">01</b><i></i>03</div></div>
+<button id="heroCut"><span class="roundcube"><svg><use href="#cube"/></svg></span><span id="heroFood"></span><span class="card-arrow">↗</span></button>
+</div>
+</section>
+<section class="favorites">
+<div class="wrap">
+<div class="section-title"><h2>Выбор гостей</h2><a href="./menu.html">Всё меню <span class="arrow"></span></a></div>
+<div class="grid" id="picks"></div>
+</div>
+</section>
+<section id="macaron">
+<div class="wrap recipe">
+<div class="recipe-copy">
+<div class="eyebrow"><svg><use href="#cube"/></svg>3D-мастерская</div><h2>Фисташковый <br>макарон</h2>
+<p>Две хрупкие миндальные половинки. Между ними — ганаш из фисташковой пасты и белого шоколада. Сверху — горсть рубленых фисташек.</p>
+<div id="recipeFood"></div>
+<button class="cta" id="recipeCut">Разрезать макарон <span class="arrow"></span></button>
+</div>
+<div class="viewer">
+<div id="model" tabindex="0" role="group" aria-label="Объёмный макарон. Вращайте указателем или стрелками клавиатуры"><img src="./assets/6.webp" loading="lazy" alt="Фисташковый макарон"></div>
+<div class="annotations" aria-hidden="true"><span>Фисташка</span><span>Ганаш</span><span>Миндальное<br>печенье</span></div>
+<div class="model-controls" hidden>
+<button id="explode" aria-pressed="false">Разобрать на слои</button>
+<input type="range" min="0" max="100" value="0" aria-label="Расстояние между слоями" id="spread">
+<button id="resetModel" aria-label="Вернуть исходный вид">↺</button>
+</div>
+<div class="hint" hidden>Поверните макарон движением пальца или мыши</div>
+</div>
+</div>
+</section>
+<section id="about">
+<div class="scene">
+<div class="story"><h2>За дверью «Мякиша»</h2>
+<p>Вечером замешиваем тесто. Ночью оно отдыхает в холоде, а утром мы раскатываем его вместе с пластом масла. Так у круассана получается тонкая корочка, которая осыпается прямо на колени.</p>
+<a class="cta" href="./menu.html?cat=2">К пирожным <span class="arrow"></span></a></div>
+</div></section>
+</main>
+<main id="menu" class="wrap" hidden>
+<div class="section-title"><h1>Меню пекарни</h1><button id="allCut" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 18h18M6 15a6 6 0 0 1 12 0M12 3v15" /></svg><span>В разрезе</span></button></div>
+<div id="filters"></div><div class="grid" id="list"></div>
+</main>
+
+<footer id="contacts"><div class="wrap">
+<a href="./" class="logo"><img src="./assets/mark.svg" alt="">Мякиш</a>
+<div><b>Где нас найти</b><p>Москва, Хлебный переулок, 8</p></div>
+<div><b>Часы работы</b><p>Ежедневно с 8:00 до 21:00</p></div>
+<a href="./menu.html">Меню ↗</a>
+<button id="replay">Вверх ↑</button>
+<small>Проект для портфолио. Все заказы демонстрационные. Оплаты, доставки и выдачи нет. Цены и адрес вымышлены. КБЖУ приведены для примера.</small>
+</div></footer>
+
+<dialog id="detail" aria-labelledby="product-name"></dialog>
+<dialog id="cart" aria-label="Корзина"></dialog>
+<div id="toast" role="status"></div>
+</body></html>
+
+
+
+
